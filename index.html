@@ -1,0 +1,1946 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FramePulse Studio — 4K Screenshot & 60fps Auto-Zoom Studio (No Subscription)</title>
+  <meta name="description" content="Zero-server screenshot beautifier, syntax code-card generator, 60fps auto-zoom demo video studio, and Node.js batch CLI." />
+  <style>:root {
+  --bg: #090b10;
+  --bg-elevated: #0f131d;
+  --panel: #121622;
+  --panel-soft: #171c2b;
+  --border: #232a3d;
+  --border-strong: #313b56;
+  --text: #f3f6fc;
+  --muted: #98a2b8;
+  --accent: #6366f1;
+  --accent-2: #22d3ee;
+  --success: #10b981;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+  --radius: 14px;
+  --font: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --mono: "JetBrains Mono", "Cascadia Code", Consolas, "Courier New", monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: radial-gradient(circle at 18% 0%, rgba(99, 102, 241, 0.14), transparent 36%),
+              radial-gradient(circle at 86% 8%, rgba(34, 211, 238, 0.1), transparent 32%),
+              var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+  color: inherit;
+}
+
+.container {
+  width: min(1320px, calc(100% - 32px));
+  margin: 0 auto;
+}
+
+/* Countdown Top Bar */
+.countdown-bar {
+  background: linear-gradient(90deg, rgba(99, 102, 241, 0.22), rgba(34, 211, 238, 0.18));
+  border-bottom: 1px solid rgba(99, 102, 241, 0.35);
+  font-size: 13px;
+  padding: 8px 16px;
+  text-align: center;
+  color: #e6ecff;
+}
+
+.countdown-bar strong {
+  color: #7dd3fc;
+}
+
+.countdown-bar .timer-pill {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(9, 11, 16, 0.72);
+  border: 1px solid rgba(125, 211, 252, 0.38);
+  font-family: var(--mono);
+  font-size: 12px;
+  color: #e0f2fe;
+}
+
+/* Header */
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid rgba(35, 42, 61, 0.7);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-size: 17px;
+}
+
+.brand-mark {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  display: grid;
+  place-items: center;
+  font-size: 15px;
+  font-weight: 800;
+  color: #060913;
+  box-shadow: 0 8px 24px rgba(99, 102, 241, 0.35);
+}
+
+.pro-badge {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.14);
+  border: 1px solid rgba(16, 185, 129, 0.4);
+  color: #6ee7b7;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.nav-links a:hover {
+  color: var(--text);
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid var(--border-strong);
+  background: var(--panel-soft);
+  color: var(--text);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+.btn:hover {
+  border-color: var(--accent-2);
+  background: #1d2336;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+
+.btn-primary {
+  border: none;
+  background: linear-gradient(135deg, var(--accent), #4f46e5 55%, var(--accent-2));
+  color: #ffffff;
+  box-shadow: 0 8px 24px rgba(99, 102, 241, 0.35);
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, #6f72ff, #5b52f5 55%, #38bdf8);
+}
+
+.btn-pro {
+  border: 1px solid rgba(34, 211, 238, 0.5);
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.24), rgba(34, 211, 238, 0.16));
+  color: #e0f2fe;
+}
+
+.btn-sm {
+  padding: 7px 11px;
+  font-size: 12px;
+}
+
+.btn-lg {
+  padding: 13px 20px;
+  font-size: 15px;
+}
+
+/* Hero */
+.hero {
+  padding: 28px 0 18px;
+  text-align: center;
+}
+
+.hero-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(99, 102, 241, 0.12);
+  border: 1px solid rgba(99, 102, 241, 0.35);
+  color: #c7d2fe;
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.hero h1 {
+  margin: 0 auto 10px;
+  max-width: 820px;
+  font-size: clamp(28px, 4.2vw, 48px);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+
+.grad-text {
+  background: linear-gradient(90deg, #a5b4fc, #22d3ee);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero p {
+  margin: 0 auto;
+  max-width: 680px;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+/* Studio Layout */
+.studio-shell {
+  margin: 18px 0 36px;
+  display: grid;
+  grid-template-columns: 330px 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+.panel {
+  background: rgba(18, 22, 34, 0.92);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+}
+
+.controls-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-height: calc(100vh - 36px);
+  overflow-y: auto;
+  position: sticky;
+  top: 16px;
+}
+
+.control-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.control-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+.control-label span.val {
+  color: #cbd5e1;
+  font-family: var(--mono);
+  font-size: 11px;
+}
+
+.segmented {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  padding: 4px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.segmented button {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  padding: 7px 10px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.segmented button.active {
+  background: var(--panel-soft);
+  color: var(--text);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.input, .select, .textarea {
+  width: 100%;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 8px 10px;
+  font-size: 13px;
+  color: var(--text);
+  outline: none;
+}
+
+.input:focus, .select:focus, .textarea:focus {
+  border-color: var(--accent);
+}
+
+.textarea {
+  min-height: 116px;
+  resize: vertical;
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.range {
+  width: 100%;
+  accent-color: var(--accent-2);
+  cursor: pointer;
+}
+
+.drop-hint {
+  border: 1px dashed var(--border-strong);
+  border-radius: 10px;
+  padding: 10px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--muted);
+  background: rgba(9, 11, 16, 0.55);
+  cursor: pointer;
+}
+
+.drop-hint:hover {
+  border-color: var(--accent-2);
+  color: var(--text);
+}
+
+/* Themes Grid */
+.themes-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+  max-height: 184px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.theme-swatch {
+  position: relative;
+  height: 30px;
+  border-radius: 7px;
+  border: 2px solid transparent;
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.1s ease, border-color 0.12s ease;
+}
+
+.theme-swatch:hover {
+  transform: scale(1.06);
+}
+
+.theme-swatch.active {
+  border-color: #ffffff;
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
+.theme-swatch .lock-dot {
+  position: absolute;
+  right: 2px;
+  bottom: 2px;
+  font-size: 9px;
+  line-height: 1;
+  background: rgba(9, 11, 16, 0.8);
+  border-radius: 4px;
+  padding: 1px 2px;
+}
+
+/* Stage */
+.stage-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.stage-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.toolbar-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.canvas-wrap {
+  position: relative;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background:
+    linear-gradient(45deg, #10141f 25%, transparent 25%),
+    linear-gradient(-45deg, #10141f 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #10141f 75%),
+    linear-gradient(-45deg, transparent 75%, #10141f 75%);
+  background-size: 20px 20px;
+  background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+  background-color: #0b0e16;
+  padding: 16px;
+  display: grid;
+  place-items: center;
+  min-height: 440px;
+  overflow: hidden;
+}
+
+.canvas-wrap.drag-over {
+  border-color: var(--accent-2);
+  box-shadow: inset 0 0 0 2px rgba(34, 211, 238, 0.35);
+}
+
+#studioCanvas {
+  max-width: 100%;
+  max-height: 620px;
+  width: auto;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
+  cursor: crosshair;
+}
+
+.stage-status {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--muted);
+  padding: 0 2px;
+}
+
+.status-pill {
+  color: #7dd3fc;
+  font-family: var(--mono);
+}
+
+/* Marketing Sections (Free Storefront Only) */
+.section {
+  padding: 46px 0;
+  border-top: 1px solid rgba(35, 42, 61, 0.7);
+}
+
+.section-head {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.section-head h2 {
+  margin: 0 0 8px;
+  font-size: clamp(24px, 3vw, 34px);
+  letter-spacing: -0.025em;
+}
+
+.section-head p {
+  margin: 0 auto;
+  max-width: 620px;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.compare-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+
+.card h3 {
+  margin: 0 0 8px;
+  font-size: 17px;
+}
+
+.card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.price-tag {
+  font-size: 38px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  margin: 8px 0 4px;
+}
+
+.price-strike {
+  font-size: 18px;
+  color: var(--muted);
+  text-decoration: line-through;
+  font-weight: 500;
+  margin-right: 8px;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.pricing-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.pricing-card.featured {
+  border-color: rgba(99, 102, 241, 0.7);
+  background: linear-gradient(180deg, rgba(99, 102, 241, 0.14), rgba(18, 22, 34, 0.96));
+  box-shadow: 0 24px 60px rgba(99, 102, 241, 0.2);
+}
+
+.popular-pill {
+  position: absolute;
+  top: -12px;
+  right: 18px;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  color: #060913;
+}
+
+.check-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 14px;
+  color: #dbe3f4;
+}
+
+.check-list li::before {
+  content: "✓";
+  color: var(--success);
+  font-weight: 800;
+  margin-right: 8px;
+}
+
+.faq-list {
+  display: grid;
+  gap: 12px;
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+.footer {
+  border-top: 1px solid var(--border);
+  padding: 26px 0 40px;
+  color: var(--muted);
+  font-size: 13px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* Modal */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 7, 12, 0.78);
+  backdrop-filter: blur(6px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 100;
+}
+
+.modal-backdrop.open {
+  display: flex;
+}
+
+.modal {
+  width: min(640px, 100%);
+  background: var(--panel);
+  border: 1px solid var(--border-strong);
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 32px 90px rgba(0, 0, 0, 0.65);
+}
+
+.modal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.modal-head h3 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.modal-close {
+  border: 1px solid var(--border);
+  background: var(--bg);
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  cursor: pointer;
+  color: var(--muted);
+}
+
+.modal-tiers {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 16px 0;
+}
+
+.tier-mini {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px;
+  background: var(--bg-elevated);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tier-mini.featured {
+  border-color: rgba(34, 211, 238, 0.55);
+}
+
+@media (max-width: 980px) {
+  .studio-shell {
+    grid-template-columns: 1fr;
+  }
+  .controls-panel {
+    position: static;
+    max-height: none;
+  }
+  .compare-strip, .grid-4, .grid-2, .modal-tiers {
+    grid-template-columns: 1fr;
+  }
+  .nav-links {
+    display: none;
+  }
+}
+</style>
+</head>
+<body>
+  <div class="countdown-bar">
+        <strong>15-Day Launch Pricing:</strong> Solo <strong>$29</strong> (reg. $49) • Founder Bundle <strong>$59</strong> (reg. $99)
+        <span class="timer-pill" id="countdownTimer">14d 23h 59m 59s</span>
+      </div>
+  <div class="container">
+    <header class="nav">
+      <a class="brand" href="#">
+        <span class="brand-mark">F</span>
+        <span>FramePulse Studio</span>
+      </a>
+      <div style="display:flex;align-items:center;gap:14px;"><div class="nav-links">
+        <a href="#studio">Live Studio</a>
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <a class="btn btn-primary btn-sm" href="#pricing">Get Pro — $29 Once</a></div>
+    </header>
+
+    <div class="hero">
+        <div class="hero-pill">⚡ 100% Client-Side • Zero Uploads • One-Time License</div>
+        <h1>Turn plain screenshots into <span class="grad-text">4K frames &amp; 60fps auto-zoom videos</span></h1>
+        <p>Stop paying $89–$229/yr for SaaS mockup tools. Paste any screenshot or code snippet below, preview smooth auto-zoom motion live, and export right in your browser.</p>
+      </div>
+
+    <main class="studio-shell" id="studio">
+      <aside class="panel controls-panel">
+        <div class="control-group">
+          <div class="control-label"><span>Source Mode</span></div>
+          <div class="segmented">
+            <button type="button" id="modeImageBtn" class="active">Screenshot</button>
+            <button type="button" id="modeCodeBtn">Code Card</button>
+          </div>
+        </div>
+
+        <div class="control-group" id="imageControls">
+          <input type="file" id="fileInput" accept="image/*" hidden />
+          <div class="drop-hint" id="dropHint">Click, Drop Image, or Press <strong>Ctrl+V</strong> to Paste</div>
+          <button type="button" class="btn btn-sm" id="resetSampleBtn">Load Built-In SaaS Mockup</button>
+        </div>
+
+        <div class="control-group" id="codeControls" style="display:none;">
+          <label class="control-label" for="codeTitle"><span>Filename</span></label>
+          <input class="input" id="codeTitle" type="text" placeholder="launch.ts" />
+          <label class="control-label" for="codeText"><span>Code Snippet</span></label>
+          <textarea class="textarea" id="codeText"></textarea>
+          <div class="control-label"><span>Font Size</span><span class="val" id="codeFontSizeVal">22px</span></div>
+          <input class="range" id="codeFontSize" type="range" min="14" max="34" value="22" />
+        </div>
+
+        <div class="control-group">
+          <div class="control-label"><span>Studio Theme (50)</span><span class="val" id="themeNameVal">Aurora Pulse</span></div>
+          <div class="themes-grid" id="themeGrid"></div>
+        </div>
+
+        <div class="control-group">
+          <label class="control-label" for="frameSelect"><span>Window Chrome</span></label>
+          <select class="select" id="frameSelect"></select>
+        </div>
+
+        <div class="control-group">
+          <label class="control-label" for="ratioSelect"><span>Aspect Ratio</span></label>
+          <select class="select" id="ratioSelect"></select>
+        </div>
+
+        <div class="control-group">
+          <label class="control-label" for="motionSelect"><span>Auto-Zoom Motion</span></label>
+          <select class="select" id="motionSelect"></select>
+        </div>
+
+        <div class="control-group">
+          <div class="control-label"><span>Padding</span><span class="val" id="paddingVal">88px</span></div>
+          <input class="range" id="paddingRange" type="range" min="24" max="160" value="88" />
+        </div>
+
+        <div class="control-group">
+          <div class="control-label"><span>Corner Radius</span><span class="val" id="radiusVal">18px</span></div>
+          <input class="range" id="radiusRange" type="range" min="0" max="36" value="18" />
+        </div>
+
+        <div class="control-group">
+          <div class="control-label"><span>Shadow Depth</span><span class="val" id="shadowVal">65%</span></div>
+          <input class="range" id="shadowRange" type="range" min="0" max="100" value="65" />
+        </div>
+
+        <div class="control-group">
+          <div class="control-label"><span>Scale</span><span class="val" id="scaleVal">92%</span></div>
+          <input class="range" id="scaleRange" type="range" min="60" max="100" value="92" />
+        </div>
+
+        <div class="control-group">
+          <label class="control-label" for="watermarkInput"><span>Brand Watermark (Pro)</span></label>
+          <input class="input" id="watermarkInput" type="text" placeholder="Leave blank for clean export" />
+        </div>
+      </aside>
+
+      <section class="panel stage-panel">
+        <div class="stage-toolbar">
+          <div class="toolbar-group">
+            <button type="button" class="btn" id="previewAnimBtn">▶ Preview Auto-Zoom</button>
+          </div>
+          <div class="toolbar-group">
+            <button type="button" class="btn" id="exportPngBtn">⬇ Export PNG (1080p)</button>
+            <button type="button" class="btn btn-pro" id="export4kBtn">⬇ 4K Retina PNG 🔒</button>
+            <button type="button" class="btn btn-primary" id="exportVideoBtn">🎬 Export 60fps Video 🔒</button>
+          </div>
+        </div>
+
+        <div class="canvas-wrap" id="canvasWrap">
+          <canvas id="studioCanvas" width="1920" height="1080"></canvas>
+        </div>
+
+        <div class="stage-status">
+          <span id="statusText">Click anywhere on the canvas to aim the Auto-Zoom focal point, then press Preview Auto-Zoom.</span>
+          <span class="status-pill" id="focalText">Focal: 62%, 42%</span>
+        </div>
+      </section>
+    </main>
+
+    
+      <section class="section" id="compare">
+        <div class="section-head">
+          <h2>Why makers switch from $108/yr subscriptions</h2>
+          <p>FramePulse runs entirely in your browser and locally on your laptop — faster, private, and yours forever.</p>
+        </div>
+        <div class="compare-strip">
+          <div class="card">
+            <h3>Screen Studio / SaaS</h3>
+            <div class="price-tag" style="color:#f87171;">$89–$229/yr</div>
+            <p>Recurring billing, OS lock-in, cloud uploads, and steep seat costs for indie makers.</p>
+          </div>
+          <div class="card">
+            <h3>Canva / Manual Figma</h3>
+            <div class="price-tag" style="color:#fbbf24;">30 min/shot</div>
+            <p>Repetitive masking, inconsistent padding, no 60fps auto-zoom demo export, no batch CLI.</p>
+          </div>
+          <div class="card" style="border-color:rgba(16,185,129,0.5);">
+            <h3>FramePulse Studio Pro</h3>
+            <div class="price-tag" style="color:#34d399;">$29 once</div>
+            <p>Offline HTML app, 4K Retina PNG, 60fps WebM videos, 50 themes, and zero-dep Node CLI.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="features">
+        <div class="section-head">
+          <h2>Built for product launches that convert</h2>
+          <p>Everything you need to ship Product Hunt galleries, OpenGraph cards, README visuals, and YouTube Shorts.</p>
+        </div>
+        <div class="grid-4">
+          <div class="card">
+            <h3>60fps Auto-Zoom Engine</h3>
+            <p>Click any focal point on your canvas and export smooth cubic-bezier zoom videos in WebM right from Chrome or Edge.</p>
+          </div>
+          <div class="card">
+            <h3>Code Card Mode</h3>
+            <p>Paste TypeScript, JS, Python, or CLI snippets and turn them into syntax-highlighted marketing cards in seconds.</p>
+          </div>
+          <div class="card">
+            <h3>50 Curated Themes</h3>
+            <p>Dark obsidian, aurora gradients, neon cyber, pastel editorial, and minimal light frames tuned for crisp contrast.</p>
+          </div>
+          <div class="card">
+            <h3>Zero-Dep Batch CLI</h3>
+            <p>Run <code>node cli/framepulse.mjs batch</code> to render OG, Product Hunt, YT, and 4K PNGs automatically using pure Node.js.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="pricing">
+        <div class="section-head">
+          <h2>Simple one-time launch pricing</h2>
+          <p>No subscriptions. No API keys. Download immediately as a self-contained zip file.</p>
+        </div>
+        <div class="grid-2" style="max-width:920px;margin:0 auto;">
+          <div class="card pricing-card">
+            <h3>Solo License</h3>
+            <div class="price-tag"><span class="price-strike">$49</span>$29</div>
+            <p>Perfect for indie hackers, developers, and solo creators.</p>
+            <ul class="check-list">
+              <li>Offline Pro Studio HTML App (works via file://)</li>
+              <li>Clean 4K Retina PNG export (no watermark)</li>
+              <li>60fps Auto-Zoom WebM Video export</li>
+              <li>All 50 gradient &amp; editorial studio themes</li>
+              <li>Custom brand watermark badge</li>
+              <li>Zero-dependency <code>framepulse.mjs</code> Batch CLI</li>
+            </ul>
+            <a class="btn btn-primary btn-lg" style="margin-top:auto;" href="https://framepulsestudio.gumroad.com/l/dfvxdy" target="_blank" rel="noopener">Get Solo License — $29</a>
+          </div>
+          <div class="card pricing-card featured">
+            <span class="popular-pill">BEST VALUE</span>
+            <h3>Founder &amp; Agency Bundle</h3>
+            <div class="price-tag"><span class="price-strike">$99</span>$59</div>
+            <p>Launch faster and sell client visuals with full commercial rights.</p>
+            <ul class="check-list">
+              <li>Everything in Solo License</li>
+              <li>Commercial Multi-Client Agency License</li>
+              <li>3 Single-File HTML/CSS Landing Page Templates</li>
+              <li>SaaS Launch, AI DevTool &amp; Creator Storefront layouts</li>
+              <li>Priority use for unlimited client demos &amp; stores</li>
+            </ul>
+            <a class="btn btn-primary btn-lg" style="margin-top:auto;" href="https://framepulsestudio.gumroad.com/l/txoscxc" target="_blank" rel="noopener">Get Founder Bundle — $59</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="faq">
+        <div class="section-head">
+          <h2>FAQ</h2>
+        </div>
+        <div class="faq-list">
+          <div class="card">
+            <h3>Do my screenshots ever get uploaded to a server?</h3>
+            <p>Never. FramePulse runs 100% client-side in your browser using HTML5 Canvas and MediaRecorder. The Pro build works completely offline.</p>
+          </div>
+          <div class="card">
+            <h3>How does the 60fps video export work without a desktop app?</h3>
+            <p>FramePulse captures the live HTML5 canvas at 60fps via <code>canvas.captureStream(60)</code> and encodes a downloadable WebM clip using your browser's native MediaRecorder (VP9/VP8).</p>
+          </div>
+          <div class="card">
+            <h3>Does the Batch CLI need heavy npm packages?</h3>
+            <p>No. It uses pure Node.js standard library modules plus your installed Chrome or Edge in headless mode to turn SVG compositions into crisp PNGs.</p>
+          </div>
+        </div>
+      </section>
+    
+
+    <footer class="footer">
+      <span>© 2026 FramePulse Studio • Zero-server local creative suite.</span>
+      <span>Launch price ends 2027-01-03T13:12:23+07:00</span>
+    </footer>
+  </div>
+
+  <div class="modal-backdrop" id="upgradeModal">
+        <div class="modal">
+          <div class="modal-head">
+            <div>
+              <h3 id="modalTitle">Unlock FramePulse Pro</h3>
+              <p id="modalDesc" style="margin:6px 0 0;color:var(--muted);font-size:14px;">One-time launch license — zero subscriptions, works 100% offline.</p>
+            </div>
+            <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Close">✕</button>
+          </div>
+          <div class="modal-tiers">
+            <div class="tier-mini">
+              <strong style="font-size:15px;">Solo License</strong>
+              <div style="font-size:28px;font-weight:800;">$29 <span style="font-size:13px;color:var(--muted);font-weight:500;">once</span></div>
+              <div style="font-size:12px;color:var(--muted);">Offline Pro HTML • 4K PNG • 60fps WebM • 50 Themes • Batch CLI</div>
+              <a class="btn btn-primary btn-sm" href="https://framepulsestudio.gumroad.com/l/dfvxdy" target="_blank" rel="noopener">Buy Solo — $29</a>
+            </div>
+            <div class="tier-mini featured">
+              <strong style="font-size:15px;color:#7dd3fc;">Founder &amp; Agency Bundle</strong>
+              <div style="font-size:28px;font-weight:800;">$59 <span style="font-size:13px;color:var(--muted);font-weight:500;">once</span></div>
+              <div style="font-size:12px;color:var(--muted);">All Solo + Commercial License + 3 Landing Page Templates</div>
+              <a class="btn btn-primary btn-sm" href="https://framepulsestudio.gumroad.com/l/txoscxc" target="_blank" rel="noopener">Buy Bundle — $59</a>
+            </div>
+          </div>
+        </div>
+      </div>
+  <script>window.FP_CONFIG = {"isPro":false,"checkoutSoloUrl":"https://framepulsestudio.gumroad.com/l/dfvxdy","checkoutBundleUrl":"https://framepulsestudio.gumroad.com/l/txoscxc","deadlineAt":"2027-01-03T13:12:23+07:00","soloUsd":29,"bundleUsd":59,"regularSoloUsd":49,"regularBundleUsd":99};</script>
+  <script>(function () {
+  const THEMES = [
+    // 8 Free starter themes
+    { id: "aurora-pulse", name: "Aurora Pulse", free: true, angle: 135, stops: ["#0f172a", "#312e81", "#0ea5e9"], glow: "#22d3ee" },
+    { id: "midnight-indigo", name: "Midnight Indigo", free: true, angle: 145, stops: ["#090d16", "#1e1b4b", "#4338ca"], glow: "#818cf8" },
+    { id: "sunset-ember", name: "Sunset Ember", free: true, angle: 130, stops: ["#1f1135", "#9d174d", "#f97316"], glow: "#fb923c" },
+    { id: "emerald-mist", name: "Emerald Mist", free: true, angle: 140, stops: ["#042f2e", "#0f766e", "#34d399"], glow: "#5eead4" },
+    { id: "obsidian-glass", name: "Obsidian Glass", free: true, angle: 160, stops: ["#090b10", "#181d29", "#334155"], glow: "#94a3b8" },
+    { id: "ocean-drift", name: "Ocean Drift", free: true, angle: 135, stops: ["#082f49", "#0369a1", "#38bdf8"], glow: "#7dd3fc" },
+    { id: "cotton-candy", name: "Cotton Candy", free: true, angle: 135, stops: ["#4c1d95", "#db2777", "#f472b6"], glow: "#f9a8d4" },
+    { id: "slate-minimal", name: "Slate Minimal", free: true, angle: 180, stops: ["#f1f5f9", "#e2e8f0", "#cbd5e1"], glow: "#64748b" },
+
+    // 42 Pro themes
+    { id: "cyber-neon", name: "Cyber Neon", free: false, angle: 135, stops: ["#090418", "#5b21b6", "#06b6d4"], glow: "#22d3ee" },
+    { id: "solar-flare", name: "Solar Flare", free: false, angle: 125, stops: ["#450a0a", "#dc2626", "#facc15"], glow: "#fde047" },
+    { id: "hyper-violet", name: "Hyper Violet", free: false, angle: 140, stops: ["#1e0533", "#7e22ce", "#ec4899"], glow: "#e879f9" },
+    { id: "tokyo-rain", name: "Tokyo Rain", free: false, angle: 150, stops: ["#0b1120", "#1d4ed8", "#ec4899"], glow: "#f472b6" },
+    { id: "mint-soda", name: "Mint Soda", free: false, angle: 135, stops: ["#022c22", "#10b981", "#a7f3d0"], glow: "#6ee7b7" },
+    { id: "royal-gold", name: "Royal Gold", free: false, angle: 135, stops: ["#0c0a09", "#44403c", "#d97706"], glow: "#fbbf24" },
+    { id: "arctic-ice", name: "Arctic Ice", free: false, angle: 135, stops: ["#0c4a6e", "#7dd3fc", "#e0f2fe"], glow: "#bae6fd" },
+    { id: "crimson-noir", name: "Crimson Noir", free: false, angle: 145, stops: ["#09090b", "#7f1d1d", "#ef4444"], glow: "#f87171" },
+    { id: "cobalt-wave", name: "Cobalt Wave", free: false, angle: 130, stops: ["#020617", "#1e3a8a", "#3b82f6"], glow: "#60a5fa" },
+    { id: "velvet-rose", name: "Velvet Rose", free: false, angle: 135, stops: ["#2e1065", "#881337", "#fb7185"], glow: "#fda4af" },
+    { id: "forest-canopy", name: "Forest Canopy", free: false, angle: 145, stops: ["#052e16", "#166534", "#4ade80"], glow: "#86efac" },
+    { id: "amber-dusk", name: "Amber Dusk", free: false, angle: 135, stops: ["#1c1917", "#9a3412", "#f59e0b"], glow: "#fcd34d" },
+    { id: "electric-lime", name: "Electric Lime", free: false, angle: 135, stops: ["#090d0a", "#14532d", "#84cc16"], glow: "#bef264" },
+    { id: "peach-horizon", name: "Peach Horizon", free: false, angle: 135, stops: ["#7c2d12", "#f97316", "#fed7aa"], glow: "#fdba74" },
+    { id: "lavender-haze", name: "Lavender Haze", free: false, angle: 135, stops: ["#312e81", "#8b5cf6", "#ddd6fe"], glow: "#c4b5fd" },
+    { id: "deep-space", name: "Deep Space", free: false, angle: 160, stops: ["#000000", "#0f172a", "#1e293b"], glow: "#38bdf8" },
+    { id: "titanium-pro", name: "Titanium Pro", free: false, angle: 135, stops: ["#18181b", "#3f3f46", "#71717a"], glow: "#d4d4d8" },
+    { id: "berry-punch", name: "Berry Punch", free: false, angle: 130, stops: ["#500724", "#be123c", "#a855f7"], glow: "#c084fc" },
+    { id: "pacific-teal", name: "Pacific Teal", free: false, angle: 140, stops: ["#042f2e", "#0e7490", "#22d3ee"], glow: "#67e8f9" },
+    { id: "champagne-silk", name: "Champagne Silk", free: false, angle: 135, stops: ["#fef3c7", "#fde68a", "#fca5a5"], glow: "#f59e0b" },
+    { id: "nordic-sky", name: "Nordic Sky", free: false, angle: 150, stops: ["#1e293b", "#475569", "#93c5fd"], glow: "#bfdbfe" },
+    { id: "magma-core", name: "Magma Core", free: false, angle: 135, stops: ["#110707", "#991b1b", "#f97316"], glow: "#fb923c" },
+    { id: "plasma-cyan", name: "Plasma Cyan", free: false, angle: 120, stops: ["#030712", "#0f766e", "#06b6d4"], glow: "#2dd4bf" },
+    { id: "orchid-bloom", name: "Orchid Bloom", free: false, angle: 135, stops: ["#3b0764", "#c026d3", "#f0abfc"], glow: "#e879f9" },
+    { id: "jade-empire", name: "Jade Empire", free: false, angle: 145, stops: ["#064e3b", "#059669", "#2dd4bf"], glow: "#5eead4" },
+    { id: "copper-ridge", name: "Copper Ridge", free: false, angle: 135, stops: ["#1c1917", "#78350f", "#ea580c"], glow: "#fdba74" },
+    { id: "sapphire-deck", name: "Sapphire Deck", free: false, angle: 140, stops: ["#020617", "#1d4ed8", "#22d3ee"], glow: "#38bdf8" },
+    { id: "graphite-edge", name: "Graphite Edge", free: false, angle: 135, stops: ["#0a0a0a", "#262626", "#525252"], glow: "#a3a3a3" },
+    { id: "flamingo-pop", name: "Flamingo Pop", free: false, angle: 135, stops: ["#831843", "#ec4899", "#fb923c"], glow: "#f472b6" },
+    { id: "glacial-mint", name: "Glacial Mint", free: false, angle: 135, stops: ["#ecfeff", "#a5f3fc", "#6ee7b7"], glow: "#0d9488" },
+    { id: "dune-desert", name: "Dune Desert", free: false, angle: 140, stops: ["#431407", "#b45309", "#fcd34d"], glow: "#fde68a" },
+    { id: "ultraviolet", name: "Ultraviolet", free: false, angle: 135, stops: ["#0f0728", "#4c1d95", "#6366f1"], glow: "#a5b4fc" },
+    { id: "cobalt-rose", name: "Cobalt Rose", free: false, angle: 135, stops: ["#172554", "#6d28d9", "#f43f5e"], glow: "#fb7185" },
+    { id: "moss-matrix", name: "Moss Matrix", free: false, angle: 150, stops: ["#052e16", "#3f6212", "#a3e635"], glow: "#bef264" },
+    { id: "blue-steel", name: "Blue Steel", free: false, angle: 135, stops: ["#0f172a", "#334155", "#0ea5e9"], glow: "#7dd3fc" },
+    { id: "sunset-boulevard", name: "Sunset Blvd", free: false, angle: 130, stops: ["#31102f", "#c2410c", "#fbbf24"], glow: "#fde047" },
+    { id: "pearl-cloud", name: "Pearl Cloud", free: false, angle: 135, stops: ["#f8fafc", "#e0e7ff", "#f5d0fe"], glow: "#818cf8" },
+    { id: "bronze-studio", name: "Bronze Studio", free: false, angle: 145, stops: ["#17120e", "#573b26", "#b45309"], glow: "#d97706" },
+    { id: "aqua-prism", name: "Aqua Prism", free: false, angle: 135, stops: ["#042f2e", "#0284c7", "#818cf8"], glow: "#22d3ee" },
+    { id: "neon-cherry", name: "Neon Cherry", free: false, angle: 135, stops: ["#1a0510", "#be185d", "#f43f5e"], glow: "#fda4af" },
+    { id: "midnight-pine", name: "Midnight Pine", free: false, angle: 155, stops: ["#020b09", "#065f46", "#0e7490"], glow: "#34d399" },
+    { id: "frost-lilac", name: "Frost Lilac", free: false, angle: 135, stops: ["#f5f3ff", "#c4b5fd", "#6366f1"], glow: "#a78bfa" }
+  ];
+
+  const RATIOS = [
+    { id: "16:9", label: "16:9 (1920×1080)", w: 1920, h: 1080 },
+    { id: "1.91:1", label: "1.91:1 OG (1200×630)", w: 1200, h: 630 },
+    { id: "9:16", label: "9:16 Shorts (1080×1920)", w: 1080, h: 1920 },
+    { id: "1:1", label: "1:1 Square (1080×1080)", w: 1080, h: 1080 },
+    { id: "auto", label: "Auto (Fit Source)", w: 1600, h: 1000 }
+  ];
+
+  const FRAMES = [
+    { id: "macos-dark", label: "macOS Dark" },
+    { id: "macos-light", label: "macOS Light" },
+    { id: "glass-browser", label: "Glass Browser" },
+    { id: "phone-frame", label: "Phone Frame" },
+    { id: "minimal", label: "Minimal" }
+  ];
+
+  const MOTIONS = [
+    { id: "hero-reveal", label: "Hero Reveal" },
+    { id: "top-left-cta", label: "Top-Left -> CTA" },
+    { id: "shorts-pan", label: "Vertical Shorts Pan" },
+    { id: "spotlight-pulse", label: "Spotlight Pulse" }
+  ];
+
+  window.FP_THEMES = THEMES;
+  window.FP_RATIOS = RATIOS;
+  window.FP_FRAMES = FRAMES;
+  window.FP_MOTIONS = MOTIONS;
+})();
+</script>
+  <script>(function () {
+  const cfg = window.FP_CONFIG || {
+    isPro: false,
+    checkoutSoloUrl: "#pricing",
+    checkoutBundleUrl: "#pricing",
+    deadlineAt: "2027-01-03T13:12:23+07:00",
+    soloUsd: 29,
+    bundleUsd: 59,
+    regularSoloUsd: 49,
+    regularBundleUsd: 99
+  };
+
+  const THEMES = window.FP_THEMES || [];
+  const RATIOS = window.FP_RATIOS || [];
+  const FRAMES = window.FP_FRAMES || [];
+  const MOTIONS = window.FP_MOTIONS || [];
+
+  const DEFAULT_CODE = `// FramePulse Zero-Dependency Auto-Zoom Demo
+export async function launchProduct(days = 15) {
+  const stack = ["HTML5 Canvas", "60fps MediaRecorder", "Batch CLI"];
+  const hostingCost = 0; // GitHub / Cloudflare Pages
+
+  for (let day = 1; day <= days; day++) {
+    console.log(\`Day \${day}: shipping value with $\${hostingCost} server bill\`);
+  }
+  return { ready: true, targetUsd: 1000, stack };
+}`;
+
+  const state = {
+    mode: "image",
+    themeId: "aurora-pulse",
+    frameId: "macos-dark",
+    ratioId: "16:9",
+    motionId: "hero-reveal",
+    padding: 88,
+    radius: 18,
+    shadow: 65,
+    scale: 92,
+    watermark: cfg.isPro ? "" : "framepulse.studio",
+    codeText: DEFAULT_CODE,
+    codeTitle: "launch.ts",
+    codeFontSize: 22,
+    focalX: 0.62,
+    focalY: 0.42,
+    uploadedImage: null,
+    showcaseCanvas: null,
+    codeCanvas: null,
+    animating: false,
+    recording: false,
+    animRaf: null,
+    animProgress: 0
+  };
+
+  const el = {
+    canvas: document.getElementById("studioCanvas"),
+    canvasWrap: document.getElementById("canvasWrap"),
+    modeImageBtn: document.getElementById("modeImageBtn"),
+    modeCodeBtn: document.getElementById("modeCodeBtn"),
+    imageControls: document.getElementById("imageControls"),
+    codeControls: document.getElementById("codeControls"),
+    fileInput: document.getElementById("fileInput"),
+    dropHint: document.getElementById("dropHint"),
+    resetSampleBtn: document.getElementById("resetSampleBtn"),
+    codeTitle: document.getElementById("codeTitle"),
+    codeText: document.getElementById("codeText"),
+    codeFontSize: document.getElementById("codeFontSize"),
+    codeFontSizeVal: document.getElementById("codeFontSizeVal"),
+    themeGrid: document.getElementById("themeGrid"),
+    themeNameVal: document.getElementById("themeNameVal"),
+    frameSelect: document.getElementById("frameSelect"),
+    ratioSelect: document.getElementById("ratioSelect"),
+    motionSelect: document.getElementById("motionSelect"),
+    paddingRange: document.getElementById("paddingRange"),
+    paddingVal: document.getElementById("paddingVal"),
+    radiusRange: document.getElementById("radiusRange"),
+    radiusVal: document.getElementById("radiusVal"),
+    shadowRange: document.getElementById("shadowRange"),
+    shadowVal: document.getElementById("shadowVal"),
+    scaleRange: document.getElementById("scaleRange"),
+    scaleVal: document.getElementById("scaleVal"),
+    watermarkInput: document.getElementById("watermarkInput"),
+    previewBtn: document.getElementById("previewAnimBtn"),
+    exportPngBtn: document.getElementById("exportPngBtn"),
+    export4kBtn: document.getElementById("export4kBtn"),
+    exportVideoBtn: document.getElementById("exportVideoBtn"),
+    statusText: document.getElementById("statusText"),
+    focalText: document.getElementById("focalText"),
+    modal: document.getElementById("upgradeModal"),
+    modalTitle: document.getElementById("modalTitle"),
+    modalDesc: document.getElementById("modalDesc"),
+    modalCloseBtn: document.getElementById("modalCloseBtn"),
+    countdownTimer: document.getElementById("countdownTimer")
+  };
+
+  if (!el.canvas) return;
+  const ctx = el.canvas.getContext("2d");
+
+  function roundRectPath(c, x, y, w, h, r) {
+    const rr = Math.max(0, Math.min(r, w / 2, h / 2));
+    c.beginPath();
+    c.moveTo(x + rr, y);
+    c.arcTo(x + w, y, x + w, y + h, rr);
+    c.arcTo(x + w, y + h, x, y + h, rr);
+    c.arcTo(x, y + h, x, y, rr);
+    c.arcTo(x, y, x + w, y, rr);
+    c.closePath();
+  }
+
+  function getTheme() {
+    return THEMES.find((t) => t.id === state.themeId) || THEMES[0];
+  }
+
+  function getCanvasDimensions(multiplier = 1) {
+    const ratio = RATIOS.find((r) => r.id === state.ratioId) || RATIOS[0];
+    let w = ratio.w;
+    let h = ratio.h;
+    if (ratio.id === "auto") {
+      const src = getActiveSource();
+      const sw = src ? (src.naturalWidth || src.width || 1280) : 1280;
+      const sh = src ? (src.naturalHeight || src.height || 800) : 800;
+      const pad = state.padding * 2;
+      w = Math.max(960, Math.min(1920, sw + pad));
+      h = Math.max(600, Math.min(1440, sh + pad + 44));
+    }
+    if (multiplier > 1) {
+      const maxEdge = 3840;
+      const scale = Math.min(multiplier, maxEdge / Math.max(w, h));
+      w = Math.round(w * scale);
+      h = Math.round(h * scale);
+    }
+    return { w: Math.round(w), h: Math.round(h) };
+  }
+
+  function setStatus(msg) {
+    if (el.statusText) el.statusText.textContent = msg;
+  }
+
+  // Procedural SaaS analytics mockup so visitors see a crisp studio-grade image on load.
+  function createShowcaseCanvas() {
+    const c = document.createElement("canvas");
+    c.width = 1280;
+    c.height = 760;
+    const g = c.getContext("2d");
+
+    g.fillStyle = "#0b101b";
+    g.fillRect(0, 0, c.width, c.height);
+
+    // Subtle sidebar
+    g.fillStyle = "#0f1626";
+    g.fillRect(0, 0, 230, c.height);
+    g.strokeStyle = "#1e293b";
+    g.lineWidth = 1;
+    g.beginPath();
+    g.moveTo(230, 0);
+    g.lineTo(230, c.height);
+    g.stroke();
+
+    // Sidebar Logo
+    const lg = g.createLinearGradient(28, 30, 62, 64);
+    lg.addColorStop(0, "#6366f1");
+    lg.addColorStop(1, "#22d3ee");
+    g.fillStyle = lg;
+    roundRectPath(g, 28, 30, 34, 34, 10);
+    g.fill();
+    g.fillStyle = "#060913";
+    g.font = "800 18px Inter, Segoe UI, sans-serif";
+    g.fillText("F", 39, 53);
+    g.fillStyle = "#f1f5f9";
+    g.font = "700 17px Inter, Segoe UI, sans-serif";
+    g.fillText("FramePulse", 74, 53);
+
+    const navItems = ["Overview", "Revenue Sprint", "Shorts Studio", "Batch CLI", "Templates", "Settings"];
+    navItems.forEach((label, idx) => {
+      const y = 104 + idx * 50;
+      if (idx === 1) {
+        g.fillStyle = "rgba(99, 102, 241, 0.2)";
+        roundRectPath(g, 18, y - 24, 194, 38, 9);
+        g.fill();
+        g.fillStyle = "#e0e7ff";
+      } else {
+        g.fillStyle = "#8a98b2";
+      }
+      g.font = "600 14px Inter, Segoe UI, sans-serif";
+      g.fillText(label, 38, y);
+    });
+
+    // Main header
+    g.fillStyle = "#f8fafc";
+    g.font = "700 28px Inter, Segoe UI, sans-serif";
+    g.fillText("15-Day Launch Revenue", 268, 66);
+    g.fillStyle = "#94a3b8";
+    g.font = "400 15px Inter, Segoe UI, sans-serif";
+    g.fillText("Zero-server product funnel • Real-time conversion overview", 268, 94);
+
+    // Top right pill CTA
+    const btnGrad = g.createLinearGradient(1040, 34, 1236, 74);
+    btnGrad.addColorStop(0, "#6366f1");
+    btnGrad.addColorStop(1, "#22d3ee");
+    g.fillStyle = btnGrad;
+    roundRectPath(g, 1042, 34, 196, 44, 10);
+    g.fill();
+    g.fillStyle = "#060913";
+    g.font = "700 14px Inter, Segoe UI, sans-serif";
+    g.fillText("Export 60fps Demo", 1076, 61);
+
+    // KPI Cards
+    const kpis = [
+      { label: "GOAL TARGET", value: "$1,000", delta: "15-Day Sprint", color: "#38bdf8" },
+      { label: "SOLO LICENSE", value: "$29", delta: "One-Time Price", color: "#818cf8" },
+      { label: "FOUNDER BUNDLE", value: "$59", delta: "+3 Landing Pages", color: "#34d399" }
+    ];
+    kpis.forEach((k, i) => {
+      const x = 268 + i * 332;
+      const y = 128;
+      g.fillStyle = "#121a2b";
+      roundRectPath(g, x, y, 308, 128, 14);
+      g.fill();
+      g.strokeStyle = "#222e47";
+      g.stroke();
+
+      g.fillStyle = "#8a98b2";
+      g.font = "700 12px Inter, Segoe UI, sans-serif";
+      g.fillText(k.label, x + 22, y + 34);
+      g.fillStyle = "#f8fafc";
+      g.font = "800 38px Inter, Segoe UI, sans-serif";
+      g.fillText(k.value, x + 22, y + 82);
+      g.fillStyle = k.color;
+      g.font = "600 13px Inter, Segoe UI, sans-serif";
+      g.fillText(k.delta, x + 22, y + 109);
+    });
+
+    // Growth Chart Card
+    g.fillStyle = "#121a2b";
+    roundRectPath(g, 268, 282, 970, 326, 16);
+    g.fill();
+    g.strokeStyle = "#222e47";
+    g.stroke();
+
+    g.fillStyle = "#f1f5f9";
+    g.font = "700 17px Inter, Segoe UI, sans-serif";
+    g.fillText("Target Cumulative Trajectory ($0 → $1,000)", 296, 322);
+    g.fillStyle = "#64748b";
+    g.font = "500 13px Inter, Segoe UI, sans-serif";
+    g.fillText("Day 1 → Day 15 • Show HN + Reddit + Product Hunt + YouTube Shorts", 296, 346);
+
+    // Grid lines
+    for (let i = 0; i < 4; i++) {
+      const gy = 390 + i * 52;
+      g.strokeStyle = "rgba(148, 163, 184, 0.12)";
+      g.beginPath();
+      g.moveTo(298, gy);
+      g.lineTo(1204, gy);
+      g.stroke();
+    }
+
+    const pts = [0.02, 0.08, 0.17, 0.26, 0.41, 0.48, 0.54, 0.60, 0.66, 0.72, 0.78, 0.84, 0.90, 0.96, 1.0];
+    const startX = 302;
+    const stepX = (1200 - 302) / (pts.length - 1);
+    const baseY = 562;
+    const heightSpan = 166;
+
+    // Area fill
+    const areaG = g.createLinearGradient(0, 390, 0, baseY);
+    areaG.addColorStop(0, "rgba(34, 211, 238, 0.34)");
+    areaG.addColorStop(1, "rgba(99, 102, 241, 0.0)");
+    g.beginPath();
+    g.moveTo(startX, baseY);
+    pts.forEach((v, idx) => g.lineTo(startX + idx * stepX, baseY - v * heightSpan));
+    g.lineTo(startX + (pts.length - 1) * stepX, baseY);
+    g.closePath();
+    g.fillStyle = areaG;
+    g.fill();
+
+    // Line stroke
+    const lineG = g.createLinearGradient(startX, 0, 1200, 0);
+    lineG.addColorStop(0, "#818cf8");
+    lineG.addColorStop(1, "#22d3ee");
+    g.beginPath();
+    pts.forEach((v, idx) => {
+      const px = startX + idx * stepX;
+      const py = baseY - v * heightSpan;
+      if (idx === 0) g.moveTo(px, py);
+      else g.lineTo(px, py);
+    });
+    g.strokeStyle = lineG;
+    g.lineWidth = 4;
+    g.stroke();
+
+    // Highlight dots
+    [0, 4, 9, 14].forEach((idx) => {
+      const px = startX + idx * stepX;
+      const py = baseY - pts[idx] * heightSpan;
+      g.fillStyle = "#22d3ee";
+      g.beginPath();
+      g.arc(px, py, 6, 0, Math.PI * 2);
+      g.fill();
+      g.fillStyle = "#0b101b";
+      g.beginPath();
+      g.arc(px, py, 2.5, 0, Math.PI * 2);
+      g.fill();
+    });
+
+    // Bottom Strip
+    const badges = ["100% Client-Side Canvas", "50 Pro Gradient Themes", "Zero SaaS Subscriptions", "Node.js Batch CLI"];
+    badges.forEach((text, i) => {
+      const x = 268 + i * 246;
+      g.fillStyle = "#121a2b";
+      roundRectPath(g, x, 634, 232, 74, 12);
+      g.fill();
+      g.strokeStyle = "#222e47";
+      g.stroke();
+      g.fillStyle = "#10b981";
+      g.beginPath();
+      g.arc(x + 24, 671, 6, 0, Math.PI * 2);
+      g.fill();
+      g.fillStyle = "#e2e8f0";
+      g.font = "600 13px Inter, Segoe UI, sans-serif";
+      g.fillText(text, x + 40, 676);
+    });
+
+    return c;
+  }
+
+  function tokenizeCodeLine(line) {
+    const tokens = [];
+    const regex = /(\/\/.*$|`[^`]*`|"[^"]*"|'[^']*'|\b(?:const|let|var|function|async|await|return|export|import|from|for|of|if|else|true|false|new)\b|\b\d+\b)/g;
+    let last = 0;
+    let m;
+    while ((m = regex.exec(line)) !== null) {
+      if (m.index > last) tokens.push({ text: line.slice(last, m.index), color: "#e2e8f0" });
+      const tok = m[0];
+      let color = "#e2e8f0";
+      if (tok.startsWith("//")) color = "#64748b";
+      else if (tok[0] === '"' || tok[0] === "'" || tok[0] === "`") color = "#34d399";
+      else if (/^\d+$/.test(tok)) color = "#fbbf24";
+      else color = "#a78bfa";
+      tokens.push({ text: tok, color });
+      last = regex.lastIndex;
+    }
+    if (last < line.length) tokens.push({ text: line.slice(last), color: "#e2e8f0" });
+    return tokens;
+  }
+
+  function renderCodeCanvas() {
+    const fs = state.codeFontSize;
+    const lineH = Math.round(fs * 1.62);
+    const lines = (state.codeText || "").split("\n");
+    const width = Math.max(820, Math.min(1320, Math.round(fs * 44)));
+    const height = Math.max(320, 110 + lines.length * lineH);
+    const c = document.createElement("canvas");
+    c.width = width;
+    c.height = height;
+    const g = c.getContext("2d");
+
+    g.fillStyle = "#0b0f19";
+    g.fillRect(0, 0, width, height);
+
+    // Inner subtle header
+    g.fillStyle = "#111726";
+    g.fillRect(0, 0, width, 46);
+    g.fillStyle = "#94a3b8";
+    g.font = "600 14px Consolas, JetBrains Mono, monospace";
+    g.fillText(state.codeTitle || "snippet.ts", 26, 28);
+
+    g.font = `500 ${fs}px Consolas, "JetBrains Mono", monospace`;
+    lines.forEach((line, idx) => {
+      const y = 84 + idx * lineH;
+      g.fillStyle = "#475569";
+      g.textAlign = "right";
+      g.fillText(String(idx + 1), 54, y);
+      g.textAlign = "left";
+      let x = 76;
+      const tokens = tokenizeCodeLine(line);
+      tokens.forEach((t) => {
+        g.fillStyle = t.color;
+        g.fillText(t.text, x, y);
+        x += g.measureText(t.text).width;
+      });
+    });
+
+    state.codeCanvas = c;
+    return c;
+  }
+
+  function getActiveSource() {
+    if (state.mode === "code") {
+      return state.codeCanvas || renderCodeCanvas();
+    }
+    return state.uploadedImage || state.showcaseCanvas;
+  }
+
+  function drawBackground(g, w, h, theme) {
+    const rad = (theme.angle || 135) * Math.PI / 180;
+    const cx = w / 2;
+    const cy = h / 2;
+    const len = Math.hypot(w, h) / 2;
+    const grad = g.createLinearGradient(
+      cx - Math.cos(rad) * len,
+      cy - Math.sin(rad) * len,
+      cx + Math.cos(rad) * len,
+      cy + Math.sin(rad) * len
+    );
+    const stops = theme.stops;
+    stops.forEach((col, i) => {
+      grad.addColorStop(i / Math.max(1, stops.length - 1), col);
+    });
+    g.fillStyle = grad;
+    g.fillRect(0, 0, w, h);
+
+    // Ambient radial glow for depth
+    const glow = g.createRadialGradient(w * 0.25, h * 0.18, 10, w * 0.25, h * 0.18, Math.max(w, h) * 0.65);
+    glow.addColorStop(0, theme.glow + "44");
+    glow.addColorStop(1, "rgba(0,0,0,0)");
+    g.fillStyle = glow;
+    g.fillRect(0, 0, w, h);
+
+    // Subtle film grid dots
+    g.fillStyle = "rgba(255,255,255,0.035)";
+    const gap = Math.max(28, Math.round(w / 42));
+    for (let x = gap; x < w; x += gap) {
+      for (let y = gap; y < h; y += gap) {
+        g.fillRect(x, y, 1.5, 1.5);
+      }
+    }
+  }
+
+  function easeInOutCubic(t) {
+    return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  }
+
+  function computeMotionCamera(tNorm, motionId) {
+    // tNorm in [0, 1] for a 5-second showcase clip
+    const fx = state.focalX - 0.5;
+    const fy = state.focalY - 0.5;
+
+    if (motionId === "hero-reveal") {
+      if (tNorm < 0.25) {
+        const p = easeInOutCubic(tNorm / 0.25);
+        return { zoom: 1.0 + 0.06 * p, panX: 0, panY: (1 - p) * 0.05 };
+      }
+      if (tNorm < 0.72) {
+        const p = easeInOutCubic((tNorm - 0.25) / 0.47);
+        return { zoom: 1.06 + 0.42 * p, panX: fx * 0.9 * p, panY: fy * 0.9 * p };
+      }
+      const p = easeInOutCubic((tNorm - 0.72) / 0.28);
+      return { zoom: 1.48 - 0.48 * p, panX: fx * 0.9 * (1 - p), panY: fy * 0.9 * (1 - p) };
+    }
+
+    if (motionId === "top-left-cta") {
+      if (tNorm < 0.45) {
+        const p = easeInOutCubic(tNorm / 0.45);
+        return { zoom: 1.05 + 0.48 * p, panX: -0.22 * p, panY: -0.18 * p };
+      }
+      const p = easeInOutCubic((tNorm - 0.45) / 0.55);
+      return { zoom: 1.53 - 0.35 * p, panX: -0.22 + 0.46 * p, panY: -0.18 + 0.34 * p };
+    }
+
+    if (motionId === "shorts-pan") {
+      const p = easeInOutCubic(tNorm);
+      return { zoom: 1.38 + Math.sin(p * Math.PI) * 0.16, panX: -0.24 + 0.48 * p, panY: -0.1 + Math.sin(p * Math.PI * 2) * 0.06 };
+    }
+
+    // spotlight-pulse
+    const wave = Math.sin(tNorm * Math.PI);
+    return { zoom: 1.0 + 0.55 * easeInOutCubic(wave), panX: fx * wave, panY: fy * wave };
+  }
+
+  function renderComposite(targetCanvas, multiplier = 1, tNorm = null) {
+    const src = getActiveSource();
+    if (!src) return;
+    const { w, h } = getCanvasDimensions(multiplier);
+    if (targetCanvas.width !== w || targetCanvas.height !== h) {
+      targetCanvas.width = w;
+      targetCanvas.height = h;
+    }
+    const g = targetCanvas.getContext("2d");
+    const theme = getTheme();
+
+    g.save();
+    drawBackground(g, w, h, theme);
+
+    const k = Math.min(w, h) / 1080;
+    const pad = state.padding * k;
+    const radius = state.radius * k;
+    const shadowBlur = state.shadow * 1.15 * k;
+    const isPhone = state.frameId === "phone-frame";
+    const chromeH =
+      state.frameId === "minimal" ? 0 :
+      state.frameId === "phone-frame" ? 36 * k :
+      44 * k;
+
+    const srcW = src.naturalWidth || src.width || 1280;
+    const srcH = src.naturalHeight || src.height || 720;
+    const maxBoxW = Math.max(120, (w - pad * 2) * (state.scale / 100));
+    const maxBoxH = Math.max(120, (h - pad * 2 - chromeH) * (state.scale / 100));
+    const fitScale = Math.min(maxBoxW / srcW, maxBoxH / srcH);
+    const drawW = srcW * fitScale;
+    const drawH = srcH * fitScale;
+    const frameW = drawW + (isPhone ? 24 * k : 0);
+    const frameH = drawH + chromeH + (isPhone ? 18 * k : 0);
+
+    // Apply auto-zoom camera transform
+    if (tNorm !== null) {
+      const cam = computeMotionCamera(tNorm, state.motionId);
+      g.translate(w / 2, h / 2);
+      g.scale(cam.zoom, cam.zoom);
+      g.translate(-w / 2 - cam.panX * frameW * 0.55, -h / 2 - cam.panY * frameH * 0.55);
+    }
+
+    const fx = (w - frameW) / 2;
+    const fy = (h - frameH) / 2;
+
+    // Drop shadow
+    g.save();
+    g.shadowColor = `rgba(0, 0, 0, ${(0.28 + state.shadow / 220).toFixed(2)})`;
+    g.shadowBlur = shadowBlur;
+    g.shadowOffsetY = Math.round(state.shadow * 0.32 * k);
+    g.fillStyle = state.frameId === "macos-light" ? "#f8fafc" : "#0e1320";
+    roundRectPath(g, fx, fy, frameW, frameH, isPhone ? radius * 1.9 : radius);
+    g.fill();
+    g.restore();
+
+    // Clipped window body
+    g.save();
+    roundRectPath(g, fx, fy, frameW, frameH, isPhone ? radius * 1.9 : radius);
+    g.clip();
+
+    if (state.frameId === "macos-dark" || state.frameId === "macos-light" || state.frameId === "glass-browser") {
+      g.fillStyle =
+        state.frameId === "macos-light" ? "#e9edf5" :
+        state.frameId === "glass-browser" ? "rgba(255,255,255,0.1)" : "#161b28";
+      g.fillRect(fx, fy, frameW, chromeH);
+
+      // Traffic lights
+      const dotY = fy + chromeH / 2;
+      const dotR = Math.max(4, 6 * k);
+      ["#ff5f57", "#febc2e", "#28c840"].forEach((col, i) => {
+        g.fillStyle = col;
+        g.beginPath();
+        g.arc(fx + (22 + i * 22) * k, dotY, dotR, 0, Math.PI * 2);
+        g.fill();
+      });
+
+      if (state.frameId === "glass-browser") {
+        g.fillStyle = "rgba(0,0,0,0.28)";
+        roundRectPath(g, fx + frameW * 0.25, fy + 9 * k, frameW * 0.5, chromeH - 18 * k, 8 * k);
+        g.fill();
+        g.fillStyle = "rgba(255,255,255,0.75)";
+        g.font = `${Math.max(10, Math.round(13 * k))}px Inter, Segoe UI, sans-serif`;
+        g.textAlign = "center";
+        g.fillText(state.codeTitle && state.mode === "code" ? state.codeTitle : "framepulse.studio", fx + frameW / 2, dotY + 4 * k);
+        g.textAlign = "left";
+      }
+      g.drawImage(src, fx, fy + chromeH, drawW, drawH);
+    } else if (isPhone) {
+      g.fillStyle = "#080b12";
+      g.fillRect(fx, fy, frameW, frameH);
+      g.fillStyle = "#1f2937";
+      roundRectPath(g, fx + frameW * 0.36, fy + 10 * k, frameW * 0.28, 12 * k, 6 * k);
+      g.fill();
+      g.drawImage(src, fx + 12 * k, fy + chromeH, drawW, drawH);
+    } else {
+      g.drawImage(src, fx, fy, drawW, drawH);
+    }
+    g.restore();
+
+    // Crisp rim border
+    g.strokeStyle = state.frameId === "macos-light" ? "rgba(15,23,42,0.16)" : "rgba(255,255,255,0.18)";
+    g.lineWidth = Math.max(1, 1.8 * k);
+    roundRectPath(g, fx, fy, frameW, frameH, isPhone ? radius * 1.9 : radius);
+    g.stroke();
+
+    // Focal reticle hint (only during idle preview)
+    g.restore();
+
+    // Watermark badge
+    const mark = cfg.isPro ? (state.watermark || "").trim() : "framepulse.studio";
+    if (mark) {
+      g.save();
+      const fontSize = Math.max(12, Math.round(16 * k));
+      g.font = `700 ${fontSize}px Inter, Segoe UI, sans-serif`;
+      const tw = g.measureText(mark).width;
+      const bw = tw + 26 * k;
+      const bh = 34 * k;
+      const bx = w - bw - 22 * k;
+      const by = h - bh - 20 * k;
+      g.fillStyle = "rgba(9, 11, 16, 0.7)";
+      roundRectPath(g, bx, by, bw, bh, 999);
+      g.fill();
+      g.strokeStyle = "rgba(255,255,255,0.2)";
+      g.lineWidth = 1;
+      g.stroke();
+      g.fillStyle = "#e2e8f0";
+      g.fillText(mark, bx + 13 * k, by + bh * 0.65);
+      g.restore();
+    }
+  }
+
+  function renderNow(tNorm = null) {
+    renderComposite(el.canvas, 1, tNorm);
+  }
+
+  function openUpgradeModal(reasonTitle, reasonDesc) {
+    if (cfg.isPro || !el.modal) return;
+    el.modalTitle.textContent = reasonTitle || "Unlock FramePulse Pro";
+    el.modalDesc.textContent =
+      reasonDesc || "One-time launch license — remove watermark, export 4K Retina PNG & 60fps WebM videos, unlock all 50 themes + Batch CLI.";
+    el.modal.classList.add("open");
+  }
+
+  function closeUpgradeModal() {
+    if (el.modal) el.modal.classList.remove("open");
+  }
+
+  function buildThemeSwatches() {
+    if (!el.themeGrid) return;
+    el.themeGrid.innerHTML = "";
+    THEMES.forEach((t) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "theme-swatch" + (t.id === state.themeId ? " active" : "");
+      btn.title = `${t.name}${t.free ? "" : " (Pro)"}`;
+      btn.style.background = `linear-gradient(${t.angle}deg, ${t.stops.join(", ")})`;
+      if (!t.free && !cfg.isPro) {
+        const dot = document.createElement("span");
+        dot.className = "lock-dot";
+        dot.textContent = "🔒";
+        btn.appendChild(dot);
+      }
+      btn.addEventListener("click", () => {
+        if (!t.free && !cfg.isPro) {
+          openUpgradeModal(
+            `Pro Theme: ${t.name}`,
+            "Free Studio includes 8 starter themes. Upgrade once for $29 to unlock all 50 studio gradients, 4K PNG, 60fps WebM export & Batch CLI."
+          );
+          return;
+        }
+        state.themeId = t.id;
+        el.themeNameVal.textContent = t.name;
+        Array.from(el.themeGrid.children).forEach((c) => c.classList.remove("active"));
+        btn.classList.add("active");
+        renderNow();
+      });
+      el.themeGrid.appendChild(btn);
+    });
+    el.themeNameVal.textContent = getTheme().name;
+  }
+
+  function populateSelects() {
+    FRAMES.forEach((f) => {
+      const opt = document.createElement("option");
+      opt.value = f.id;
+      opt.textContent = f.label;
+      el.frameSelect.appendChild(opt);
+    });
+    RATIOS.forEach((r) => {
+      const opt = document.createElement("option");
+      opt.value = r.id;
+      opt.textContent = r.label;
+      el.ratioSelect.appendChild(opt);
+    });
+    MOTIONS.forEach((m) => {
+      const opt = document.createElement("option");
+      opt.value = m.id;
+      opt.textContent = m.label;
+      el.motionSelect.appendChild(opt);
+    });
+    el.frameSelect.value = state.frameId;
+    el.ratioSelect.value = state.ratioId;
+    el.motionSelect.value = state.motionId;
+  }
+
+  function loadImageFile(file) {
+    if (!file || !file.type.startsWith("image/")) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        state.uploadedImage = img;
+        state.mode = "image";
+        syncModeUI();
+        renderNow();
+        setStatus(`Loaded ${file.name || "pasted image"} (${img.naturalWidth}×${img.naturalHeight})`);
+      };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function syncModeUI() {
+    const isCode = state.mode === "code";
+    el.modeImageBtn.classList.toggle("active", !isCode);
+    el.modeCodeBtn.classList.toggle("active", isCode);
+    el.imageControls.style.display = isCode ? "none" : "flex";
+    el.codeControls.style.display = isCode ? "flex" : "none";
+  }
+
+  function stopAnimation() {
+    if (state.animRaf) cancelAnimationFrame(state.animRaf);
+    state.animRaf = null;
+    state.animating = false;
+    el.previewBtn.textContent = "▶ Preview Auto-Zoom";
+    renderNow();
+  }
+
+  function playAutoZoomPreview() {
+    if (state.recording) return;
+    if (state.animating) {
+      stopAnimation();
+      return;
+    }
+    state.animating = true;
+    el.previewBtn.textContent = "■ Stop Preview";
+    const duration = 5000;
+    const start = performance.now();
+
+    function frame(now) {
+      if (!state.animating) return;
+      const elapsed = now - start;
+      const tNorm = Math.min(1, elapsed / duration);
+      renderNow(tNorm);
+      setStatus(`Previewing 60fps Auto-Zoom (${Math.round(tNorm * 100)}%)`);
+      if (tNorm < 1) {
+        state.animRaf = requestAnimationFrame(frame);
+      } else {
+        stopAnimation();
+        setStatus("Preview complete — ready to export.");
+      }
+    }
+    state.animRaf = requestAnimationFrame(frame);
+  }
+
+  function triggerDownload(blob, filename) {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+  }
+
+  function exportPng(multiplier = 1) {
+    if (multiplier > 1 && !cfg.isPro) {
+      openUpgradeModal(
+        "Unlock 4K Retina Export",
+        "Free Studio exports 1080p PNG with a subtle badge. Upgrade to Pro ($29 once) for clean watermark-free 4K Retina PNGs."
+      );
+      return;
+    }
+    const off = document.createElement("canvas");
+    renderComposite(off, multiplier, null);
+    off.toBlob((blob) => {
+      if (!blob) return;
+      const suffix = multiplier > 1 ? "4k" : "1080p";
+      triggerDownload(blob, `framepulse-${state.themeId}-${suffix}.png`);
+      setStatus(`Exported ${off.width}×${off.height} PNG.`);
+    }, "image/png");
+  }
+
+  function exportVideo60fps() {
+    if (!cfg.isPro) {
+      openUpgradeModal(
+        "Unlock 60fps Auto-Zoom Video Export",
+        "You just previewed the live auto-zoom engine! Upgrade once ($29) to export crisp 60fps WebM product demo videos with zero watermark."
+      );
+      return;
+    }
+    if (state.recording) return;
+    if (typeof MediaRecorder === "undefined" || !el.canvas.captureStream) {
+      setStatus("Your browser does not support canvas MediaRecorder export. Use Chrome or Edge.");
+      return;
+    }
+    stopAnimation();
+    state.recording = true;
+    el.exportVideoBtn.disabled = true;
+
+    const mimeCandidates = ["video/webm;codecs=vp9", "video/webm;codecs=vp8", "video/webm"];
+    const mimeType = mimeCandidates.find((m) => MediaRecorder.isTypeSupported(m)) || "";
+    const stream = el.canvas.captureStream(60);
+    const recorder = new MediaRecorder(stream, mimeType ? { mimeType, videoBitsPerSecond: 8_000_000 } : undefined);
+    const chunks = [];
+
+    recorder.ondataavailable = (ev) => {
+      if (ev.data && ev.data.size > 0) chunks.push(ev.data);
+    };
+    recorder.onstop = () => {
+      const blob = new Blob(chunks, { type: mimeType || "video/webm" });
+      triggerDownload(blob, `framepulse-${state.motionId}-60fps.webm`);
+      state.recording = false;
+      el.exportVideoBtn.disabled = false;
+      el.exportVideoBtn.textContent = "🎬 Export 60fps Video";
+      renderNow();
+      setStatus(`Exported 60fps WebM (${(blob.size / 1024 / 1024).toFixed(2)} MB).`);
+    };
+
+    const duration = 5000;
+    const start = performance.now();
+    recorder.start();
+
+    function step(now) {
+      const tNorm = Math.min(1, (now - start) / duration);
+      renderNow(tNorm);
+      el.exportVideoBtn.textContent = `● Recording ${Math.round(tNorm * 100)}%`;
+      setStatus(`Rendering 60fps WebM clip (${Math.round(tNorm * 100)}%)...`);
+      if (tNorm < 1) {
+        requestAnimationFrame(step);
+      } else {
+        setTimeout(() => recorder.stop(), 120);
+      }
+    }
+    requestAnimationFrame(step);
+  }
+
+  function updateCountdown() {
+    if (!el.countdownTimer) return;
+    const target = Date.parse(cfg.deadlineAt);
+    const diff = Math.max(0, target - Date.now());
+    const d = Math.floor(diff / 86400000);
+    const h = Math.floor((diff % 86400000) / 3600000);
+    const m = Math.floor((diff % 3600000) / 60000);
+    const s = Math.floor((diff % 60000) / 1000);
+    el.countdownTimer.textContent = `${d}d ${String(h).padStart(2, "0")}h ${String(m).padStart(2, "0")}m ${String(s).padStart(2, "0")}s`;
+  }
+
+  // Bind UI
+  state.showcaseCanvas = createShowcaseCanvas();
+  el.codeText.value = state.codeText;
+  el.codeTitle.value = state.codeTitle;
+  el.watermarkInput.value = state.watermark;
+  if (!cfg.isPro) {
+    el.watermarkInput.disabled = true;
+    el.watermarkInput.title = "Custom brand watermark unlocks in FramePulse Pro";
+  }
+
+  buildThemeSwatches();
+  populateSelects();
+  syncModeUI();
+  renderNow();
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  el.modeImageBtn.addEventListener("click", () => { state.mode = "image"; syncModeUI(); renderNow(); });
+  el.modeCodeBtn.addEventListener("click", () => { state.mode = "code"; syncModeUI(); renderCodeCanvas(); renderNow(); });
+
+  el.dropHint.addEventListener("click", () => el.fileInput.click());
+  el.fileInput.addEventListener("change", (e) => loadImageFile(e.target.files[0]));
+  el.resetSampleBtn.addEventListener("click", () => { state.uploadedImage = null; renderNow(); setStatus("Restored built-in showcase mockup."); });
+
+  el.canvasWrap.addEventListener("dragover", (e) => { e.preventDefault(); el.canvasWrap.classList.add("drag-over"); });
+  el.canvasWrap.addEventListener("dragleave", () => el.canvasWrap.classList.remove("drag-over"));
+  el.canvasWrap.addEventListener("drop", (e) => {
+    e.preventDefault();
+    el.canvasWrap.classList.remove("drag-over");
+    loadImageFile(e.dataTransfer.files[0]);
+  });
+
+  window.addEventListener("paste", (e) => {
+    const items = (e.clipboardData && e.clipboardData.items) || [];
+    for (const item of items) {
+      if (item.type.startsWith("image/")) {
+        loadImageFile(item.getAsFile());
+        break;
+      }
+    }
+  });
+
+  el.codeTitle.addEventListener("input", () => { state.codeTitle = el.codeTitle.value; renderCodeCanvas(); renderNow(); });
+  el.codeText.addEventListener("input", () => { state.codeText = el.codeText.value; renderCodeCanvas(); renderNow(); });
+  el.codeFontSize.addEventListener("input", () => {
+    state.codeFontSize = Number(el.codeFontSize.value);
+    el.codeFontSizeVal.textContent = `${state.codeFontSize}px`;
+    renderCodeCanvas();
+    renderNow();
+  });
+
+  el.frameSelect.addEventListener("change", () => { state.frameId = el.frameSelect.value; renderNow(); });
+  el.ratioSelect.addEventListener("change", () => { state.ratioId = el.ratioSelect.value; renderNow(); });
+  el.motionSelect.addEventListener("change", () => { state.motionId = el.motionSelect.value; setStatus(`Motion preset: ${state.motionId}`); });
+
+  el.paddingRange.addEventListener("input", () => { state.padding = Number(el.paddingRange.value); el.paddingVal.textContent = `${state.padding}px`; renderNow(); });
+  el.radiusRange.addEventListener("input", () => { state.radius = Number(el.radiusRange.value); el.radiusVal.textContent = `${state.radius}px`; renderNow(); });
+  el.shadowRange.addEventListener("input", () => { state.shadow = Number(el.shadowRange.value); el.shadowVal.textContent = `${state.shadow}%`; renderNow(); });
+  el.scaleRange.addEventListener("input", () => { state.scale = Number(el.scaleRange.value); el.scaleVal.textContent = `${state.scale}%`; renderNow(); });
+  el.watermarkInput.addEventListener("input", () => { state.watermark = el.watermarkInput.value; renderNow(); });
+
+  el.canvas.addEventListener("click", (e) => {
+    const rect = el.canvas.getBoundingClientRect();
+    state.focalX = Math.max(0.1, Math.min(0.9, (e.clientX - rect.left) / rect.width));
+    state.focalY = Math.max(0.1, Math.min(0.9, (e.clientY - rect.top) / rect.height));
+    el.focalText.textContent = `Focal: ${Math.round(state.focalX * 100)}%, ${Math.round(state.focalY * 100)}%`;
+    setStatus("Updated auto-zoom focal point. Click Preview Auto-Zoom to watch.");
+  });
+
+  el.previewBtn.addEventListener("click", playAutoZoomPreview);
+  el.exportPngBtn.addEventListener("click", () => exportPng(1));
+  el.export4kBtn.addEventListener("click", () => exportPng(2));
+  el.exportVideoBtn.addEventListener("click", exportVideo60fps);
+
+  if (el.modalCloseBtn) el.modalCloseBtn.addEventListener("click", closeUpgradeModal);
+  if (el.modal) el.modal.addEventListener("click", (e) => { if (e.target === el.modal) closeUpgradeModal(); });
+})();
+</script>
+</body>
+</html>
