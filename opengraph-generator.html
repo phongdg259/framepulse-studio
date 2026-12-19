@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free 1200×630 OpenGraph &amp; Product Hunt Card Generator (No Signup)</title>
+  <meta name="description" content="Create crisp 1200x630 OpenGraph cards, 1270x760 Product Hunt gallery images, 1280x720 YouTube covers, and 1080x1920 Shorts covers right in your browser or with a zero-dependency Node.js CLI." />
+  <meta property="og:title" content="FramePulse OpenGraph &amp; Product Hunt Asset Generator" />
+  <meta property="og:description" content="Zero-server 1200x630 OG &amp; launch-asset generator. Try free in browser or automate with pure Node.js CLI." />
+  <meta property="og:image" content="https://phongdg259.github.io/framepulse-studio/og-social-card-1200x630.png" />
+  <style>
+    :root { --bg:#090b10; --panel:#121622; --border:#232a3d; --text:#f3f6fc; --muted:#98a2b8; --accent:#6366f1; --cyan:#22d3ee; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:Inter,-apple-system,Segoe UI,sans-serif; background:radial-gradient(circle at 15% 5%,rgba(99,102,241,.18),transparent 36%),var(--bg); color:var(--text); line-height:1.6; }
+    .wrap { width:min(980px,calc(100% - 32px)); margin:0 auto; padding:28px 0 64px; }
+    nav { display:flex; justify-content:space-between; align-items:center; padding-bottom:18px; border-bottom:1px solid var(--border); flex-wrap:wrap; gap:12px; }
+    a { color:inherit; text-decoration:none; }
+    .btn { display:inline-block; padding:11px 20px; border-radius:10px; font-weight:700; font-size:14px; background:linear-gradient(135deg,var(--accent),var(--cyan)); color:#060913; }
+    .btn-ghost { background:var(--panel); color:var(--text); border:1px solid var(--border); }
+    h1 { font-size:clamp(28px,4vw,44px); line-height:1.1; letter-spacing:-.03em; margin:34px 0 12px; }
+    p.lead { color:var(--muted); font-size:17px; max-width:740px; }
+    .sizes { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin:26px 0; }
+    .card { background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:18px; }
+    .card strong { color:#7dd3fc; font-family:Consolas,monospace; font-size:15px; }
+    img.preview { width:100%; border-radius:14px; border:1px solid var(--border); margin:20px 0; box-shadow:0 24px 60px rgba(0,0,0,.45); }
+    pre { background:#060912; border:1px solid var(--border); border-radius:12px; padding:18px; overflow-x:auto; color:#a5f3fc; font-family:Consolas,monospace; font-size:13px; }
+    .cta-box { background:linear-gradient(135deg,rgba(99,102,241,.18),rgba(34,211,238,.12)); border:1px solid rgba(99,102,241,.5); border-radius:16px; padding:26px; margin-top:32px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:18px; }
+    @media(max-width:760px){ .sizes{ grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+      <a href="./index.html" style="font-weight:800;font-size:17px;">FramePulse Studio</a>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a class="btn btn-ghost" href="./alternatives.html">Comparisons</a>
+        <a class="btn btn-ghost" href="./code-to-image.html">Code Cards</a>
+        <a class="btn" href="./index.html">Open Free Studio</a>
+      </div>
+    </nav>
+
+    <h1>Generate 1200×630 OpenGraph &amp; Product Hunt Images in Seconds</h1>
+    <p class="lead">Every social link preview, Product Hunt launch gallery, Chrome Web Store shot, and YouTube cover needs exact dimensions. FramePulse builds all of them locally with zero signup and zero API keys.</p>
+
+    <img class="preview" src="./og-social-card-1200x630.png" alt="FramePulse 1200x630 OpenGraph card example" />
+
+    <div class="sizes">
+      <div class="card"><strong>1200×630 (og)</strong><p style="color:var(--muted);margin:6px 0 0;font-size:13px;">OpenGraph / X / LinkedIn / Discord link preview card.</p></div>
+      <div class="card"><strong>1270×760 (ph)</strong><p style="color:var(--muted);margin:6px 0 0;font-size:13px;">Product Hunt launch gallery showcase frame.</p></div>
+      <div class="card"><strong>1280×720 (yt)</strong><p style="color:var(--muted);margin:6px 0 0;font-size:13px;">YouTube thumbnail &amp; Gumroad product cover.</p></div>
+      <div class="card"><strong>1080×1920 (shorts)</strong><p style="color:var(--muted);margin:6px 0 0;font-size:13px;">Vertical YouTube Shorts, TikTok &amp; Reels cover.</p></div>
+      <div class="card"><strong>1280×800 (cws)</strong><p style="color:var(--muted);margin:6px 0 0;font-size:13px;">Chrome Web Store listing screenshot.</p></div>
+      <div class="card"><strong>3840×2160 (4k)</strong><p style="color:var(--muted);margin:6px 0 0;font-size:13px;">Retina hero banner &amp; agency client deck.</p></div>
+    </div>
+
+    <h2>Automate Entire Folders With Zero npm Packages</h2>
+    <pre><code>node cli/framepulse.mjs render --preset og --theme aurora-pulse --title "My SaaS" --output og.png
+node cli/framepulse.mjs batch --dir ./raw-shots --out ./framed --preset ph --theme midnight-indigo</code></pre>
+
+    <div class="cta-box">
+      <div>
+        <h3 style="margin:0 0 6px;font-size:21px;">Ready to frame your next launch?</h3>
+        <p style="margin:0;color:#cbd5e1;font-size:14px;">Use the free web app instantly or unlock Pro ($29 once) &amp; Founder Bundle ($59 once).</p>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a class="btn btn-ghost" href="./index.html">Launch Free Studio</a>
+        <a class="btn" href="https://framepulsestudio.gumroad.com/l/dfvxdy" target="_blank" rel="noopener">Solo Pro — $29</a>
+        <a class="btn" href="https://framepulsestudio.gumroad.com/l/txoscxc" target="_blank" rel="noopener">Bundle — $59</a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

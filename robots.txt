@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://phongdg259.github.io/framepulse-studio/sitemap.xml

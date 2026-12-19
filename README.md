@@ -12,6 +12,8 @@ Stop paying $89–$229/year for cloud mockup subscriptions. Open the web app, pa
 ## Live Links
 - **Free Interactive Web Studio**: [https://phongdg259.github.io/framepulse-studio/](https://phongdg259.github.io/framepulse-studio/)
 - **Screen Studio / Shots.so Alternative Comparison**: [https://phongdg259.github.io/framepulse-studio/alternatives.html](https://phongdg259.github.io/framepulse-studio/alternatives.html)
+- **Offline Carbon / Ray.so Code-to-Image Guide**: [https://phongdg259.github.io/framepulse-studio/code-to-image.html](https://phongdg259.github.io/framepulse-studio/code-to-image.html)
+- **OpenGraph (1200×630) & Product Hunt Generator**: [https://phongdg259.github.io/framepulse-studio/opengraph-generator.html](https://phongdg259.github.io/framepulse-studio/opengraph-generator.html)
 - **Pro Solo License ($29 one-time)**: [https://framepulsestudio.gumroad.com/l/dfvxdy](https://framepulsestudio.gumroad.com/l/dfvxdy)
 - **Founder & Agency Bundle ($59 one-time — +3 Landing Page Templates)**: [https://framepulsestudio.gumroad.com/l/txoscxc](https://framepulsestudio.gumroad.com/l/txoscxc)
 

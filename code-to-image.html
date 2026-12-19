@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Offline Carbon.now.sh &amp; Ray.so Alternative — Code-to-Image Studio</title>
+  <meta name="description" content="Turn TypeScript, JavaScript, Python &amp; CLI snippets into crisp 4K code cards and 60fps auto-zoom videos in your browser. Zero uploads, zero signup — free to use, $29 one-time Pro." />
+  <meta property="og:title" content="FramePulse Code-to-Image — Offline Carbon &amp; Ray.so Alternative" />
+  <meta property="og:description" content="Paste code, pick from 50 studio gradients, export 4K PNG or 60fps WebM right in your browser." />
+  <meta property="og:image" content="https://phongdg259.github.io/framepulse-studio/og-social-card-1200x630.png" />
+  <style>
+    :root { --bg:#090b10; --panel:#121622; --border:#232a3d; --text:#f3f6fc; --muted:#98a2b8; --accent:#6366f1; --cyan:#22d3ee; --green:#34d399; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:Inter,-apple-system,Segoe UI,sans-serif; background:radial-gradient(circle at 80% 0%,rgba(34,211,238,.14),transparent 36%),var(--bg); color:var(--text); line-height:1.6; }
+    .wrap { width:min(980px,calc(100% - 32px)); margin:0 auto; padding:28px 0 64px; }
+    nav { display:flex; justify-content:space-between; align-items:center; padding-bottom:18px; border-bottom:1px solid var(--border); flex-wrap:wrap; gap:12px; }
+    a { color:inherit; text-decoration:none; }
+    .btn { display:inline-block; padding:11px 20px; border-radius:10px; font-weight:700; font-size:14px; background:linear-gradient(135deg,var(--accent),var(--cyan)); color:#060913; }
+    .btn-ghost { background:var(--panel); color:var(--text); border:1px solid var(--border); }
+    h1 { font-size:clamp(28px,4vw,44px); line-height:1.1; letter-spacing:-.03em; margin:34px 0 12px; }
+    p.lead { color:var(--muted); font-size:17px; max-width:740px; }
+    .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin:28px 0; }
+    .card { background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:20px; }
+    pre { background:#060912; border:1px solid var(--border); border-radius:12px; padding:18px; overflow-x:auto; color:#a5f3fc; font-family:Consolas,"JetBrains Mono",monospace; font-size:13px; }
+    table { width:100%; border-collapse:collapse; margin:24px 0; background:var(--panel); border:1px solid var(--border); border-radius:14px; overflow:hidden; font-size:14px; }
+    th, td { padding:13px 16px; border-bottom:1px solid var(--border); text-align:left; }
+    th { background:#171c2b; color:#cbd5e1; font-size:12px; text-transform:uppercase; }
+    .yes { color:var(--green); font-weight:700; }
+    .cta-box { background:linear-gradient(135deg,rgba(99,102,241,.18),rgba(34,211,238,.12)); border:1px solid rgba(34,211,238,.45); border-radius:16px; padding:26px; margin-top:32px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:18px; }
+    @media(max-width:760px){ .grid{ grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+      <a href="./index.html" style="font-weight:800;font-size:17px;">FramePulse Studio</a>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a class="btn btn-ghost" href="./alternatives.html">Comparisons</a>
+        <a class="btn btn-ghost" href="./opengraph-generator.html">OG Generator</a>
+        <a class="btn" href="./index.html">Open Free Studio</a>
+      </div>
+    </nav>
+
+    <h1>Turn Code Into Studio-Grade 4K Cards &amp; 60fps Clips — 100% Offline</h1>
+    <p class="lead">Love Carbon.now.sh or Ray.so but want animated auto-zoom video exports for X/YouTube Shorts, 50 curated gradients, offline single-file HTML ownership, and a Node.js Batch CLI? FramePulse Code Card mode runs right inside your browser with zero uploads.</p>
+
+    <div class="grid">
+      <div class="card"><h3>Syntax Highlighting</h3><p style="color:var(--muted);margin:6px 0 0;font-size:14px;">Built-in keyword, string, comment &amp; number colorization with crisp monospace typography and line numbers.</p></div>
+      <div class="card"><h3>Animated Code Zoom</h3><p style="color:var(--muted);margin:6px 0 0;font-size:14px;">Click any line to aim the focal target and export smooth 60fps WebM reels for X threads, reels &amp; Shorts.</p></div>
+      <div class="card"><h3>Private Offline File</h3><p style="color:var(--muted);margin:6px 0 0;font-size:14px;">Proprietary company code never leaves your laptop — double-click <code>FramePulse-Pro.html</code> via <code>file://</code>.</p></div>
+    </div>
+
+    <table>
+      <thead><tr><th>Capability</th><th>FramePulse Studio</th><th>Carbon.now.sh</th><th>Ray.so</th></tr></thead>
+      <tbody>
+        <tr><td>Static PNG Export</td><td class="yes">1080p Free / 4K Pro</td><td>Yes</td><td>Yes</td></tr>
+        <tr><td>60fps Auto-Zoom WebM Video</td><td class="yes">Built-in</td><td>No</td><td>No</td></tr>
+        <tr><td>Works 100% Offline (Single HTML)</td><td class="yes">Yes (Pro zip)</td><td>Requires web</td><td>Requires web</td></tr>
+        <tr><td>Included Batch CLI (No npm deps)</td><td class="yes">Yes</td><td>No</td><td>No</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Quick Example — What Creators Render</h2>
+    <pre><code>// FramePulse Code Card Mode -> 1-Click 4K PNG or 60fps WebM
+export function shipFaster(cost = 0) {
+  return { hosting: `$${cost}/mo`, uploads: 0, fps: 60 };
+}</code></pre>
+
+    <div class="cta-box">
+      <div>
+        <h3 style="margin:0 0 6px;font-size:21px;">Switch to Code Card Mode in 1 click</h3>
+        <p style="margin:0;color:#cbd5e1;font-size:14px;">Try the Free Browser Studio now, or grab the Lifetime Pro zip ($29) / Founder Bundle ($59).</p>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a class="btn btn-ghost" href="./index.html">Launch Free Studio</a>
+        <a class="btn" href="https://framepulsestudio.gumroad.com/l/dfvxdy" target="_blank" rel="noopener">Solo Pro — $29</a>
+        <a class="btn" href="https://framepulsestudio.gumroad.com/l/txoscxc" target="_blank" rel="noopener">Bundle — $59</a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
